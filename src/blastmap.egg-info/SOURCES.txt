@@ -1,0 +1,11 @@
+LICENSE
+README.md
+pyproject.toml
+src/blastmap/__init__.py
+src/blastmap/__main__.py
+src/blastmap.egg-info/PKG-INFO
+src/blastmap.egg-info/SOURCES.txt
+src/blastmap.egg-info/dependency_links.txt
+src/blastmap.egg-info/entry_points.txt
+src/blastmap.egg-info/requires.txt
+src/blastmap.egg-info/top_level.txt

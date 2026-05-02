@@ -1,0 +1,2 @@
+[console_scripts]
+blastmap = blastmap.__main__:main

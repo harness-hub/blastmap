@@ -1,0 +1,10 @@
+Metadata-Version: 2.4
+Name: blastmap
+Version: 0.1.0
+Summary: Map blast radius from git diffs.
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Requires-Dist: tree-sitter
+Requires-Dist: networkx
+Dynamic: license-file
