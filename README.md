@@ -94,7 +94,7 @@ Run tests locally:
 
 ```bash
 python3 -m pip install -e ".[test]"
-python3 -m unittest
+make test
 ```
 
 ## License
