@@ -1,2 +1,5 @@
 tree-sitter
 networkx
+
+[test]
+pytest

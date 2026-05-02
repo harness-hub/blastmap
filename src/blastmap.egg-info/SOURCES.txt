@@ -15,5 +15,8 @@ src/blastmap.egg-info/entry_points.txt
 src/blastmap.egg-info/requires.txt
 src/blastmap.egg-info/top_level.txt
 tests/test_cli.py
+tests/test_codeowners.py
+tests/test_impact_flags.py
 tests/test_impact_map.py
-tests/test_ranking_and_flags.py
+tests/test_ranking.py
+tests/test_reporting.py

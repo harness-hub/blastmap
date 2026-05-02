@@ -1,63 +1,102 @@
 # blastmap
 
-`blastmap` maps the likely **blast radius** of a change set from git diffs, so you can focus testing and review where it matters most.
+Ship changes with less guesswork: **blastmap turns a diff into a focused test + review plan in seconds**.
 
-## Implemented capabilities
+> **GIF / screenshot placeholder:** Add a terminal capture here showing `blastmap analyze` and `blastmap report` output.
 
-- Builds **dependency + call-path impact maps** from changed code.
-- Ranks likely affected **tests** and **packages/modules**.
-- Flags likely **non-code impact** in docs, config, schema, and migration files.
-- Resolves **CODEOWNERS** matches and suggests likely reviewers.
-- Produces report output for:
-  - **Markdown** (for artifacts/docs)
-  - **PR comment** text (for pasting/posting in reviews)
+## Why
 
-## CLI workflows
+Big PRs fail when impact is fuzzy. `blastmap` makes scope explicit by mapping changed files to impacted modules/functions, ranking what to test first, flagging risky non-code edits, and surfacing likely CODEOWNERS reviewers.
 
-### `blastmap analyze`
-Use for quick impact analysis in terminal or JSON form.
+## Install
 
-- Terminal summary: default output
-- JSON summary: use JSON mode for automation/integrations
+Python 3.10+ is required.
 
-### `blastmap report`
-Use to generate shareable reports.
+```bash
+python3 -m pip install -e .
+```
 
-- Markdown report output
-- PR-comment formatted output
+## Quickstart
 
-## Input modes
+From the repository root:
 
-You can provide changes in either style:
+```bash
+# 1) Fast terminal summary from explicit changed files
+blastmap analyze \
+  --repo . \
+  --changed-file src/blastmap/__main__.py \
+  --changed-file README.md
 
-1. **Git refs** with `--base` and `--head`
-2. **Explicit files** with repeated `--changed-file` flags
+# 2) Same analysis as JSON for automation
+blastmap analyze \
+  --repo . \
+  --changed-file src/blastmap/__main__.py \
+  --json
+
+# 3) Shareable markdown report
+blastmap report \
+  --repo . \
+  --changed-file src/blastmap/__main__.py \
+  --format markdown
+```
+
+## Features
+
+- **Impact map:** changed files plus impacted modules and functions.
+- **Ranked testing targets:** top tests and packages/modules to run first.
+- **Non-code risk flags:** docs/config/schema/migration changes called out explicitly.
+- **Reviewer suggestions:** CODEOWNERS pattern matches grouped into likely reviewers.
+- **Two output lanes:** quick terminal/JSON (`analyze`) and share-ready markdown/PR comment (`report`).
 
 ## Examples
 
 ```bash
-# Analyze all changes between two refs (human-readable terminal summary)
-blastmap analyze --base origin/main --head HEAD
-
-# Analyze an explicit change list (JSON for CI parsing)
+# Analyze with explicit changed files (copy/paste friendly)
 blastmap analyze \
-  --changed-file src/payments/service.py \
-  --changed-file src/payments/client.py \
-  --changed-file migrations/2026_04_add_invoice_index.sql \
+  --repo . \
+  --changed-file src/blastmap/impact_map.py \
+  --changed-file src/blastmap/ranking.py
+
+# Analyze with explicit files + JSON output
+blastmap analyze \
+  --repo . \
+  --changed-file src/blastmap/__main__.py \
   --json
 
-# Generate a markdown report from ref diff
-blastmap report --base origin/main --head HEAD --format markdown
-
-# Generate PR-comment text from explicit changed files
+# Report as markdown
 blastmap report \
-  --changed-file docs/architecture/payments.md \
-  --changed-file config/payments.yml \
+  --repo . \
+  --changed-file src/blastmap/reporting.py \
+  --format markdown
+
+# Report as PR-comment text
+blastmap report \
+  --repo . \
+  --changed-file README.md \
   --format pr-comment
+
+# Git-ref input mode (real branch diff workflow)
+blastmap analyze --repo . --base origin/main --head HEAD
+blastmap report --repo . --base origin/main --head HEAD --format markdown
 ```
 
-## Error behavior (brief)
+## Roadmap
 
-- Missing/invalid refs or unreadable changed files return a **non-zero exit** with a clear error message.
-- If no effective changes are found, the CLI reports that nothing can be analyzed.
-- Invalid argument combinations (for example, conflicting/missing inputs) fail fast with usage guidance.
+- Add richer language-aware dependency resolution beyond current graph heuristics.
+- Add CI-focused outputs (for checks/status annotations) on top of existing JSON and report modes.
+- Expand non-code impact categories with stronger schema/migration awareness.
+
+## Contributing
+
+Contributions are welcome. Open an issue for bugs/ideas, then submit a PR with focused changes and tests.
+
+Run tests locally:
+
+```bash
+python3 -m pip install -e ".[test]"
+python3 -m unittest
+```
+
+## License
+
+[MIT](LICENSE)
